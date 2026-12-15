@@ -32,7 +32,7 @@ Scegli UN tema caldo da trasformare in una classifica Top 3 (dal 3° al 1° post
 Restituisci un report dettagliato e accurato in italiano con tutti i dati verificati."""
 
     research_resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=research_prompt,
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())]
@@ -72,7 +72,7 @@ REGOLE RIGIDE:
 - `description`: descrizione YouTube completa con riassunto, capitoli con timestamp e hashtag finali (#SimoneTechNews #Tech ...)."""
 
     json_resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=schema_prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json"
